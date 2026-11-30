@@ -458,41 +458,26 @@ console.log(new Date(0));
 console.log(new Date(3 * 24 * 60 * 60 * 1000));
 */
 
-// const future = new Date(2037, 10, 14, 15, 23);
-// console.log(future);
-// console.log(future.getFullYear());
-// console.log(future.getMonth());
-// console.log(future.getDate());
-// console.log(future.getDay());
-// console.log(future.getHours());
-// console.log(future.getMinutes());
-// console.log(future.getSeconds());
-// console.log(future.toISOString());
-// console.log(future.getTime());
-// console.log(new Date(2141803380000));
+const future = new Date(2037, 10, 14, 15, 23);
+console.log(future);
+console.log(future.getFullYear());
+console.log(future.getMonth());
+console.log(future.getDate());
+console.log(future.getDay());
+console.log(future.getHours());
+console.log(future.getMinutes());
+console.log(future.getSeconds());
+console.log(future.toISOString());
+console.log(future.getTime());
+console.log(new Date(2141803380000));
 
-// future.setFullYear(2040);
-// console.log(future);
+future.setFullYear(2040);
+console.log(future);
 
 // const future = new Date(2037, 3, 10);
 // console.log(+future);
 
-// // const day1 = calcDaysPassed(new Date(2037, 3, 10), new Date(2037, 3, 4));
-// console.log(new Date());
+// const day1 = calcDaysPassed(new Date(2037, 3, 10), new Date(2037, 3, 4));
+console.log(new Date());
 
-// console.log(day1);
-
-const num = 329834234.23;
-const option = {
-  style: 'currency',
-  unit: 'celsius',
-  currency: 'EUR',
-};
-
-console.log('US:    ', new Intl.NumberFormat('en-US', option).format(num));
-console.log('US:    ', new Intl.NumberFormat('de-DE', option).format(num));
-console.log('US:    ', new Intl.NumberFormat('ar-SY', option).format(num));
-console.log(
-  'US:    ',
-  new Intl.NumberFormat(navigator.language, option).format(num),
-);
+console.log(day1);
