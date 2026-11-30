@@ -499,6 +499,7 @@ console.log(new Date(3 * 24 * 60 * 60 * 1000));
 //   new Intl.NumberFormat(navigator.language, option).format(num),
 // );
 
+// setTimeout
 const ingredients = ['olive', 'spinach'];
 const pizzaTimer = setTimeout(
   (ing1, ing2) => {
@@ -512,3 +513,9 @@ const pizzaTimer = setTimeout(
 console.log('Waiting...');
 
 if (ingredients.includes('spinach')) clearTimeout(pizzaTimer);
+
+// setInterval
+setInterval(() => {
+  const now = new Date();
+  console.log(now);
+}, 1000);
