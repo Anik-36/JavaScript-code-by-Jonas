@@ -138,9 +138,11 @@ btnScrollTo.addEventListener('click', function (e) {
   //   s1cords.top + window.pageYOffset,
   // );
 
-  window.scrollTo({
-    left: s1cords.left + window.pageXOffset,
-    top: s1cords.top + window.pageYOffset,
-    behavior: 'smooth',
-  });
+  // window.scrollTo({
+  //   left: s1cords.left + window.pageXOffset,
+  //   top: s1cords.top + window.pageYOffset,
+  //   behavior: 'smooth',
+  // });
+
+  section1.scrollIntoView({ behavior: 'smooth' });
 });
