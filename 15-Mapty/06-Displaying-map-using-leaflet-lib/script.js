@@ -1,4 +1,5 @@
 'use strict';
+import { LeafletMap, TileLayer, Marker } from 'leaflet';
 
 // prettier-ignore
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -16,9 +17,18 @@ if (navigator.geolocation)
     function (position) {
       const { latitude } = position.coords;
       const { longitude } = position.coords;
-      console.log(
-        `https://www.google.com/maps/@${latitude},${longitude},15z?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D`,
-      );
+
+      const coords = [latitude, longitude];
+      const map = new LeafletMap('map').setView([51.505, -0.09], 13);
+      new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(map);
+      new Marker([51.504, -0.159])
+        .addTo(map)
+        .bindPopup('A pretty CSS popup.<br>Easily customizable.')
+        .openPopup();
     },
     function () {
       alert('Could not get your position');
