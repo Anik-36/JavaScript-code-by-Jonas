@@ -1,5 +1,5 @@
 'use strict';
-import { LeafletMap, TileLayer, Marker } from 'leaflet';
+import { LeafletMap, TileLayer, Marker, Popup } from 'leaflet';
 
 // prettier-ignore
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -19,7 +19,7 @@ if (navigator.geolocation)
       const { longitude } = position.coords;
 
       const coords = [latitude, longitude];
-      const map = new LeafletMap('map').setView([51.505, -0.09], 13);
+      const map = new LeafletMap('map').setView([latitude, longitude], 13);
       new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution:
@@ -29,7 +29,19 @@ if (navigator.geolocation)
       map.on('click', function (mapEvent) {
         console.log(mapEvent);
         const { lat, lng } = mapEvent.latlng;
-        new Marker([lat, lng]).addTo(map).bindPopup('Workout').openPopup();
+        new Marker([lat, lng])
+          .addTo(map)
+          .bindPopup(
+            new Popup({
+              maxWidth: 250,
+              minWidth: 100,
+              autoClose: false,
+              closeOnClick: false,
+              className: 'running-popup',
+            }),
+          )
+          .setPopupContent('Workouts')
+          .openPopup();
       });
     },
     function () {
